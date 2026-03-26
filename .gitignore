@@ -1,0 +1,3 @@
+backend/.venv/
+*.wav
+node_modules/
