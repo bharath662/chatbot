@@ -1,0 +1,11 @@
+
+django
+djangorestframework
+pymysql
+numpy
+pandas
+scikit-learn
+SpeechRecognition
+pydub
+ffmpeg-python
+django-cors-headers
