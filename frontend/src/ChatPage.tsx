@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from "react"
-import { sendMessage } from "./api"
+import { sendMessage, loadHistory, saveHistory } from "./api"
 
 export default function ChatPage({ onLogout }: { onLogout?: () => void }){
 
@@ -18,6 +18,21 @@ useEffect(() => {
   } catch (e) {
     console.log("Failed to load saved chat", e)
   }
+  // also attempt to load server-side saved history and merge
+  (async () => {
+    try {
+      const server = await loadHistory()
+      if (Array.isArray(server) && server.length > 0) {
+        setMessages((prev) => {
+          // prefer server history if it's longer; otherwise keep prev
+          if (server.length >= prev.length) return server
+          return prev
+        })
+      }
+    } catch (e) {
+      console.log("Failed to load server history", e)
+    }
+  })()
 }, [])
 
 // Persist chat to sessionStorage whenever messages change
@@ -27,6 +42,14 @@ useEffect(() => {
   } catch (e) {
     console.log("Failed to save chat", e)
   }
+  // also save to server (best-effort)
+  (async () => {
+    try {
+      await saveHistory(messages)
+    } catch (e) {
+      // non-fatal
+    }
+  })()
 }, [messages])
 
 // Speech recognition (mic)
