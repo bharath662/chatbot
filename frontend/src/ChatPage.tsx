@@ -135,7 +135,19 @@ export default function ChatPage({ onLogout, onShowHistory, initialMessages, onN
             onClick={() => {
             try {
               const sessionsRaw = localStorage.getItem("chat_sessions")
-              const sessions = sessionsRaw ? JSON.parse(sessionsRaw) : []
+              let sessions = sessionsRaw ? JSON.parse(sessionsRaw) : []
+              if (!Array.isArray(sessions)) sessions = []
+              // sanitize existing sessions' ids
+              const now = Date.now()
+              sessions = sessions.map((s: any, i: number) => {
+                const idStr = String(s?.id ?? "")
+                const n = Number(idStr)
+                if (!idStr || Number.isNaN(n) || !isFinite(n) || n <= 0) {
+                  return { ...s, id: String(now + i + 1) }
+                }
+                return s
+              })
+
               const id = String(Date.now())
               const preview = (messages.length>0 && (messages.slice(-1)[0]?.text || messages[0]?.text)) || "Empty chat"
               sessions.unshift({ id, preview, messages })
