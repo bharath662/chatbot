@@ -1,11 +1,33 @@
-import React, { useState, useRef } from "react"
+import React, { useState, useRef, useEffect } from "react"
 import { sendMessage } from "./api"
 
-export default function ChatPage(){
+export default function ChatPage({ onLogout }: { onLogout?: () => void }){
 
 const [messages,setMessages] = useState<any[]>([])
 const [input,setInput] = useState("")
 const [lastAnswer,setLastAnswer] = useState("")
+
+// Load saved chat from sessionStorage on mount
+useEffect(() => {
+  try {
+    const raw = sessionStorage.getItem("chat_messages")
+    if (raw) {
+      const parsed = JSON.parse(raw)
+      if (Array.isArray(parsed)) setMessages(parsed)
+    }
+  } catch (e) {
+    console.log("Failed to load saved chat", e)
+  }
+}, [])
+
+// Persist chat to sessionStorage whenever messages change
+useEffect(() => {
+  try {
+    sessionStorage.setItem("chat_messages", JSON.stringify(messages))
+  } catch (e) {
+    console.log("Failed to save chat", e)
+  }
+}, [messages])
 
 // Speech recognition (mic)
 const recognitionRef = useRef<any>(null)
@@ -88,7 +110,17 @@ return(
 
 <div style={styles.page}>
 
-<h2 style={styles.title}>AI FAQ Assistant</h2>
+<div style={styles.header}>
+  <h2 style={styles.title}>AI FAQ Assistant</h2>
+  <div>
+    <button onClick={() => {
+      sessionStorage.removeItem("ml_auth");
+      sessionStorage.removeItem("chat_messages");
+      setMessages([])
+      if(onLogout) onLogout();
+    }} style={styles.logoutBtn}>Logout</button>
+  </div>
+</div>
 
 <div style={styles.chatBox}>
 
@@ -135,6 +167,22 @@ fontFamily:"sans-serif"
 
 title:{
 color:"#a78bfa"
+},
+
+header:{
+display:"flex",
+alignItems:"center",
+justifyContent:"space-between",
+marginBottom:10
+},
+
+logoutBtn:{
+background:"transparent",
+border:"1px solid rgba(255,255,255,0.08)",
+color:"white",
+padding:"6px 10px",
+borderRadius:8,
+cursor:"pointer"
 },
 
 chatBox:{
