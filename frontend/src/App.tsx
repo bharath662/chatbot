@@ -3,12 +3,17 @@ import ChatPage from "./ChatPage";
 import LoginPage from "./LoginPage";
 import HistoryPage from "./HistoryPage";
 
-function App() {
-  const [authed, setAuthed] = useState<boolean>(
-    () => sessionStorage.getItem("ml_auth") === "true"
-  );
-  const [view, setView] = useState<"chat" | "history">("chat")
-  const [selectedMessages, setSelectedMessages] = useState<any[] | null>(null)
+const App: React.FC = () => {
+  const [authed, setAuthed] = useState<boolean>(() => {
+    try {
+      return sessionStorage.getItem("ml_auth") === "true"
+    } catch (e) {
+      return false
+    }
+  });
+
+  const [view, setView] = useState<"chat" | "history">("chat");
+  const [selectedMessages, setSelectedMessages] = useState<any[] | undefined>(undefined);
 
   return (
     <div>
@@ -16,24 +21,25 @@ function App() {
         view === "chat" ? (
           <ChatPage
             onLogout={() => {
-              sessionStorage.removeItem("ml_auth");
+              try { sessionStorage.removeItem("ml_auth"); } catch(e) {}
               setAuthed(false);
             }}
             onShowHistory={() => setView("history")}
-            initialMessages={selectedMessages || undefined}
+            initialMessages={selectedMessages}
+            onNew={() => { setSelectedMessages(undefined); setView("chat") }}
           />
         ) : (
           <HistoryPage
             onBack={() => setView("chat")}
             onSelect={(msgs: any[]) => {
-              setSelectedMessages(msgs)
-              setView("chat")
+              setSelectedMessages(msgs);
+              setView("chat");
             }}
           />
         )
       ) : (
         <LoginPage onLogin={() => {
-          sessionStorage.setItem("ml_auth", "true");
+          try { sessionStorage.setItem("ml_auth", "true"); } catch(e) {}
           setAuthed(true);
         }} />
       )}

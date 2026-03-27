@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from "react"
 import { sendMessage, loadHistory, saveHistory } from "./api"
 
-export default function ChatPage({ onLogout, onShowHistory, initialMessages }: { onLogout?: () => void, onShowHistory?: () => void, initialMessages?: any[] }){
+export default function ChatPage({ onLogout, onShowHistory, initialMessages, onNew }: { onLogout?: () => void, onShowHistory?: () => void, initialMessages?: any[], onNew?: () => void }){
   const [messages,setMessages] = useState<any[]>(initialMessages || [])
   const [input,setInput] = useState("")
   const [lastAnswer,setLastAnswer] = useState("")
@@ -113,6 +113,19 @@ export default function ChatPage({ onLogout, onShowHistory, initialMessages }: {
             onClick={() => onShowHistory && onShowHistory()}
             style={{...styles.logoutBtn, marginRight:8, transform: pressed==='history' ? 'translateY(1px) scale(0.98)' : 'none'}}
           >History</button>
+          <button
+            onMouseDown={() => setPressed('new')}
+            onMouseUp={() => setPressed(null)}
+            onMouseLeave={() => setPressed(null)}
+            onTouchStart={() => setPressed('new')}
+            onTouchEnd={() => setPressed(null)}
+            onClick={() => {
+              try { sessionStorage.removeItem("chat_messages") } catch (e) {}
+              setMessages([])
+              if (onNew) onNew()
+            }}
+            style={{...styles.logoutBtn, marginRight:8, transform: pressed==='new' ? 'translateY(1px) scale(0.98)' : 'none'}}
+          >New</button>
           <button
             onMouseDown={() => setPressed('save')}
             onMouseUp={() => setPressed(null)}
