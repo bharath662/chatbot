@@ -1,0 +1,26 @@
+[
+  {
+    "role": "user",
+    "text": "hi"
+  },
+  {
+    "role": "bot",
+    "text": "hello how can i help you."
+  },
+  {
+    "role": "user",
+    "text": "hi"
+  },
+  {
+    "role": "bot",
+    "text": "hello how can i help you."
+  },
+  {
+    "role": "user",
+    "text": "hey"
+  },
+  {
+    "role": "bot",
+    "text": "Sorry, I couldn't find a relevant answer. Please try rephrasing your question."
+  }
+]

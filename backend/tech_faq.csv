@@ -1,0 +1,41 @@
+id,question,answer
+1,How to use Docker to run a container?,Install Docker, pull the image, and run `docker run` with appropriate ports and volumes.
+2,How to write a unit test in Python?,Use `unittest` or `pytest`, create test functions, and assert expected behavior.
+3,How to fix merge conflicts in Git?,Use `git status`, open conflicting files, resolve conflicts, then `git add` and `git commit`.
+4,How to create a REST API in Flask?,Install Flask, define routes with `@app.route`, and return JSON responses.
+5,How to optimize SQL queries?,Analyze with EXPLAIN, add indexes, avoid SELECT *, and limit subqueries.
+6,How to debug JavaScript errors?,Use browser devtools, check console logs, set breakpoints, and inspect variables.
+7,How to configure Nginx as a reverse proxy?,Create a server block with `proxy_pass` to upstream and reload Nginx.
+8,How to use environment variables in Node.js?,Use `process.env.VAR_NAME` and load from `.env` with `dotenv` in development.
+9,How to containerize a Python app?,Write a `Dockerfile`, install dependencies, expose port, and build the image.
+10,How to set up CI with GitHub Actions?,Create a workflow YAML in `.github/workflows` to run tests and build on push.
+11,How to manage dependencies in JavaScript?,Use `npm` or `yarn` to install, update, and lock package versions.
+12,How to deploy a web app to Heroku?,Create a Procfile, push to Heroku git remote, and configure environment vars.
+13,How to profile Python performance?,Use `cProfile`, inspect hotspots, and optimize heavy functions.
+14,How to use Redis for caching?,Install Redis, connect from app, set key/value with TTL for cached responses.
+15,How to secure REST APIs?,Use HTTPS, authentication tokens, rate limiting, and input validation.
+16,How to migrate a database schema?,Use migration tools (Alembic, Flyway), write migrations, and run in CI.
+17,How to set up a virtual environment in Python?,Use `python -m venv venv` and `source venv/bin/activate`.
+18,How to compress images for web?,Use tools like `imagemin` or `jpegoptim` and serve WebP when possible.
+19,How to set up a cron job?,Edit crontab with `crontab -e` and add the schedule and command.
+20,How to handle CORS in an API?,Set `Access-Control-Allow-Origin` header or use middleware to enable CORS.
+21,How to use OAuth2 for authentication?,Register app, implement OAuth flow, and handle tokens securely.
+22,How to rollback a deployment?,Use your deployment platform's rollback feature or redeploy the previous release.
+23,How to read logs in Kubernetes?,Use `kubectl logs pod-name` and `kubectl describe` for troubleshooting.
+24,How to set up a load balancer?,Use cloud load balancer or HAProxy/Nginx to distribute traffic across instances.
+25,How to write documentation for APIs?,Use OpenAPI/Swagger and provide examples, response schemas, and auth details.
+26,How to configure HTTPS with Certbot?,Install Certbot, run certbot for your domain, and auto-renew certificates.
+27,How to run database migrations in CI?,Include migration step in CI before running tests or deploying.
+28,How to handle file uploads in web apps?,Use multipart forms, validate file types, and store in object storage.
+29,How to set up TypeScript in a project?,Install TypeScript, add `tsconfig.json`, and compile or use `ts-node`.
+30,How to use WebSockets for real-time updates?,Use libraries like Socket.IO and have server emit events to clients.
+31,How to enforce code style?,Use linters (ESLint, flake8) and formatters (Prettier, Black) in CI.
+32,How to connect to PostgreSQL from Python?,Use `psycopg2` or `asyncpg` with connection parameters and run queries.
+33,How to implement pagination in APIs?,Use limit/offset or cursor-based pagination and return metadata.
+34,How to backup a MySQL database?,Use `mysqldump` or managed backup solutions to export and store backups.
+35,How to set up a reverse SSH tunnel?,Use `ssh -R` to expose a local port through a remote host.
+36,How to use Git branches effectively?,Use feature branches, rebase or merge appropriately, and keep history clean.
+37,How to monitor application health?,Expose health endpoints and use monitoring tools (Prometheus, Grafana).
+38,How to encrypt data at rest?,Use disk encryption and database-level encryption for sensitive fields.
+39,How to configure ESLint for React?,Install ESLint and React plugin, extend recommended rules, and add config file.
+40,How to use Docker Compose?,Define services in `docker-compose.yml` and run `docker-compose up`.

@@ -1,0 +1,41 @@
+id,question,answer
+1,How do I reset my password?,Use the self-service password reset portal or contact IT to reset your account password.
+2,How do I connect to the company VPN?,Install the VPN client, use your corporate credentials and enable MFA; follow the VPN setup guide.
+3,My Wi-Fi is not connecting,Restart the Wi-Fi, forget and re-add the network, and ensure your device certificate is installed.
+4,How to set up company email on Outlook?,Add a new account in Outlook using Exchange settings or autodiscover; use corporate credentials.
+5,How do I print to the network printer?,Install the network printer driver and select the printer by name or IP from the print dialog.
+6,How to install approved software?,Request installation via the software portal or ask IT to push the package through the management system.
+7,What is two-factor authentication (2FA)?,2FA requires a second verification step such as an authenticator app or SMS code in addition to your password.
+8,How to clear browser cache?,Open browser settings and clear browsing data (cache and cookies) for better page load behavior.
+9,How do I access the remote desktop?,Use the Remote Desktop client and connect to the server address with your work credentials.
+10,My email is not syncing,Check internet connection, verify account settings, and re-add the mailbox or contact IT for server issues.
+11,How to change my display resolution?,Go to display settings in your OS and select the recommended resolution for your monitor.
+12,How do I request admin rights?,Submit a request through the access management portal with justification for elevated privileges.
+13,What to do if I suspect phishing?,Do not click links; report the email via the phishing report tool and change your password if needed.
+14,How to connect to shared drive?,Map the network drive using the drive letter and the UNC path provided by IT.
+15,How to backup my files?,Use the corporate backup solution or sync important files to the company-approved cloud storage.
+16,Why is my computer slow?,Check for heavy CPU/memory usage, reboot, and ensure updates and antivirus scans are complete.
+17,How to update Windows?,Open Windows Update in Settings and install available updates; reboot when prompted.
+18,How to use Git to push code?,Clone the repo, commit changes, and use git push with proper remote and branch configuration.
+19,How to generate SSH keys?,Use ssh-keygen to create a keypair and add the public key to the target server or service.
+20,How to recover deleted files?,Check the recycle bin or request file restoration from backup through IT support.
+21,How to connect to the database?,Use the provided connection string and credentials; ensure your IP is whitelisted by DB admins.
+22,How to install Python packages?,Use pip install package_name in a virtual environment or request an enterprise package.
+23,How to clear DNS cache?,Run ipconfig /flushdns on Windows or sudo systemd-resolve --flush-caches on Linux.
+24,How to create a new user account?,Admins can create users via the identity management portal with required groups and permissions.
+25,What is MFA and why is it needed?,MFA adds security by requiring multiple verification factors, reducing account compromise risk.
+26,How to configure email on mobile?,Add an Exchange account using corporate email and password; enable device management if required.
+27,How to report a security incident?,Immediately contact the security team and follow the incident response procedures.
+28,How to change my VPN endpoint?,Update the VPN configuration to the new server address in the VPN client settings.
+29,How to enable developer mode?,Follow company policy; enable developer mode only on approved devices for development tasks.
+30,How to request software license?,Submit a license request with justification via the software procurement portal.
+31,How to check disk space?,Open file explorer or use df -h on Linux to check available disk space on drives.
+32,How to set up email signature?,Configure your signature in Outlook settings under Mail > Compose messages > Signatures.
+33,How to connect to Wi-Fi with certificate?,Install the issued certificate on the device and select the enterprise Wi-Fi profile.
+34,How to enable firewall exceptions?,Request required firewall rules from network team with ports and IP ranges to be opened.
+35,How to reset MFA device?,Contact IT to reset MFA or use the self-service portal to re-register your authenticator.
+36,How to access cloud resources?,Use cloud console with your corporate SSO credentials and configured roles.
+37,How to troubleshoot network latency?,Run ping/traceroute, check local network usage, and report results to network team.
+38,How to rotate API keys?,Revoke old keys and generate new ones in the developer portal, then update dependent services.
+39,How to enable automatic updates?,Enable automatic updates in system settings or configure via management tooling.
+40,How to request remote access for contractor?,Submit temporary access request with dates and justification via access portal.

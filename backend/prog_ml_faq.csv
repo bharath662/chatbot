@@ -1,0 +1,41 @@
+id,question,answer
+1,How to create a virtual environment in Python?,Use `python -m venv venv` then `source venv/bin/activate` and install packages with pip.
+2,How to use list comprehensions in Python?,Use the syntax `[expr for item in iterable if condition]` for concise lists.
+3,How to debug Python code with pdb?,Insert `import pdb; pdb.set_trace()` or use `python -m pdb script.py` to step through code.
+4,How to center a div in CSS?,Use `margin: 0 auto;` for block elements or `display:flex; justify-content:center; align-items:center;`.
+5,How to include JavaScript in HTML?,Use `<script src="app.js"></script>` or inline `<script>` tags before `</body>`.
+6,How to create a Dockerfile for Flask?,FROM python:3.x, copy app, install requirements, expose port and run `gunicorn` or `flask run`.
+7,How to implement a simple neural network in PyTorch?,Define `nn.Module`, implement `forward`, use `torch.optim` and `loss.backward()` then `optimizer.step()`.
+8,How to perform train/test split in scikit-learn?,Use `from sklearn.model_selection import train_test_split` and call `train_test_split(X,y,test_size=0.2)`.
+9,How to use GitHub Actions to run tests?,Create workflow YAML with `on: [push]` and steps to checkout, setup Python/Node, then run test commands.
+10,How to deploy to AWS EC2?,Provision EC2 instance, SSH in, install runtime, deploy app and configure security groups.
+11,How to use pandas to read CSV?,Use `import pandas as pd` then `df = pd.read_csv('file.csv')`.
+12,How to optimize TensorFlow model training?,Use proper batching, lr scheduling, mixed precision, and monitor validation loss.
+13,How to use responsive images in HTML?,Use `<img srcset>` and `sizes` attributes to provide multiple resolutions.
+14,How to automate backups with cron?,Add a cron entry to run a backup script at desired intervals and log outputs.
+15,How to configure CI secrets on GitHub?,Store secrets in repository Settings > Secrets and reference them in workflows as `${{ secrets.NAME }}`.
+16,How to manage Python dependencies for production?,Use `requirements.txt` or `pip-tools` and pin exact versions; consider poetry for lock files.
+17,How to implement pagination in Django?,Use `django.core.paginator.Paginator` and pass page parameter to view.
+18,How to set up a Python logger?,Configure `logging` with handlers and formatters and use `logger = logging.getLogger(__name__)`.
+19,How to create a responsive navigation bar?,Use CSS media queries or a framework like Bootstrap for responsive components.
+20,How to use regular expressions in Python?,Use the `re` module: `re.search`, `re.match`, `re.findall`, and compile patterns for repeated use.
+21,How to scale a web app with load balancers?,Use horizontal scaling, stateless servers, and a load balancer to distribute traffic.
+22,How to convert a Keras model to TensorFlow SavedModel?,Call `tf.keras.models.save_model(model, path, save_format='tf')`.
+23,How to secure a Flask app?,Use proper secret keys, HTTPS, input validation, and auth libraries such as Flask-Login.
+24,How to minify CSS and JS for production?,Use build tools like webpack, terser, and cssnano in your build pipeline.
+25,How to set up a basic CI pipeline for Python?,Install dependencies, run linters and tests, and fail the build on errors.
+26,How to cache API responses?,Use Redis or in-memory caches with TTL to reduce repeated expensive calls.
+27,How to use virtualenvwrapper vs venv?,virtualenvwrapper provides convenience wrappers; venv is built-in and sufficient for many projects.
+28,How to implement OAuth in a web app?,Use an OAuth client library, configure redirect URIs, and handle token exchange securely.
+29,How to track experiments in ML?,Use tools like MLflow or Weights & Biases to log parameters, metrics, and artifacts.
+30,How to use HTML5 semantic tags?,Use `<header>`, `<footer>`, `<main>`, `<article>` for better structure and accessibility.
+31,How to optimize images for ML training?,Resize, normalize, augment, and use efficient file formats like TFRecord for TensorFlow.
+32,How to use Git rebase safely?,Use `git rebase` on local branches, avoid rebasing shared branches, and resolve conflicts carefully.
+33,How to secure API keys in code?,Never commit keys; use environment variables or secret managers and rotate keys regularly.
+34,How to use async in Python with asyncio?,Define `async def` functions and use `await` with event loop or `asyncio.run()`.
+35,How to debug container networking?,Use `docker network ls`, `docker inspect`, and check container logs and firewall rules.
+36,How to tune hyperparameters for ML?,Use grid search, random search, or Bayesian optimization and cross-validation.
+37,How to implement CSRF protection in web forms?,Use tokens in forms and validate them server-side; frameworks often provide middleware.
+38,How to set Content Security Policy (CSP) headers?,Configure `Content-Security-Policy` header to restrict resources and mitigate XSS.
+39,How to use Git LFS for large files?,Install Git LFS, run `git lfs track "*.bin"` and commit, then push via Git LFS.
+40,How to deploy a Dockerized app with Docker Compose?,Define services in `docker-compose.yml` and run `docker-compose up -d` in production with overrides.
